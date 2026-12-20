@@ -62,6 +62,9 @@ importers:
       conventional-changelog-writer-9:
         specifier: npm:conventional-changelog-writer@^9.3.0
         version: conventional-changelog-writer@9.3.0
+      conventional-commits-parser:
+        specifier: ^6.4.0
+        version: 6.4.0
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0

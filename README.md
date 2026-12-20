@@ -48,6 +48,14 @@ yarn add conventional-changelog-cmyr-config
 
 3.0.0 及更早版本仅支持 writer 8；使用 `conventional-changelog@8` 时会报 `headerPartial is not a function`。
 
+## 破坏性变更
+
+支持 Conventional Commits 的 `!` 破坏性标记与 `BREAKING CHANGE:` footer：
+
+-   `feat!: ...`、`fix(scope)!: ...`、`refactor(scope)!: ...` 会正常解析 `type`、`scope`、`subject`，并进入对应类型分组。
+-   `!` 标记和 `BREAKING CHANGE:` footer 都会生成 `💥 BREAKING CHANGES` 分组；`!` 提交没有 footer 时，使用提交标题作为 breaking 说明。
+-   普通 `type(scope): ...` 提交行为保持不变。
+
 ## 配置
 
 在 package.json 中配置参数

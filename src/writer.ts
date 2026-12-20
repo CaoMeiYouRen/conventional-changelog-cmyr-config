@@ -3,6 +3,7 @@ import { resolve } from 'path'
 import compareFunc from 'compare-func'
 import debug from 'debug'
 import Handlebars from 'handlebars'
+import { BREAKING_HEADER_PATTERN } from './parser'
 
 const log = debug('conventional-changelog:cmyr-config')
 const COMMIT_HASH_LENGTH = 7
@@ -261,7 +262,16 @@ function getWriterOpts(config: ChangelogConfig, settings: TypeSettings): WriterO
             const newCommit = { ...commit }
 
             // 处理 BREAKING CHANGES
-            newCommit.notes = commit.notes.map((note) => ({
+            // parser 的 breakingHeaderPattern 在存在任意 note 时不会补 `!` 对应的 note，
+            // 旧版 parser 也可能不支持 breakingHeaderPattern，这里按 header 兜底。
+            const notes = commit.notes ?? []
+            const hasBreakingNote = notes.some((note) => typeof note.title === 'string' && /^BREAKING[\s-]CHANGE$/i.test(note.title))
+            const headerIsBreaking = typeof commit.header === 'string' && BREAKING_HEADER_PATTERN.test(commit.header)
+            const breakingNotes = headerIsBreaking && !hasBreakingNote
+                ? [...notes, { title: 'BREAKING CHANGE', text: commit.subject ?? '' }]
+                : notes
+
+            newCommit.notes = breakingNotes.map((note) => ({
                 ...note,
                 title: '💥 BREAKING CHANGES',
             }))

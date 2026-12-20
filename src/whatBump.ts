@@ -1,3 +1,5 @@
+import { BREAKING_HEADER_PATTERN } from './parser'
+
 export function whatBump(commits: any[]): {
     level: number
     reason: string
@@ -7,8 +9,14 @@ export function whatBump(commits: any[]): {
     let features = 0
 
     commits.forEach((commit) => {
-        if (commit.notes.length > 0) {
-            breakings += commit.notes.length
+        const headerIsBreaking = typeof commit.header === 'string' && BREAKING_HEADER_PATTERN.test(commit.header)
+        let breakingCount = commit.notes.length
+        if (breakingCount === 0 && headerIsBreaking) {
+            breakingCount = 1
+        }
+
+        if (breakingCount > 0) {
+            breakings += breakingCount
             level = 0
         } else if (commit.type === 'feat') {
             features += 1

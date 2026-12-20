@@ -1,5 +1,8 @@
+export const BREAKING_HEADER_PATTERN = /^(\w*)(?:\((.*)\))?!: (.*)$/
+
 export interface ParserOptions {
     headerPattern: RegExp
+    breakingHeaderPattern?: RegExp
     headerCorrespondence: string[]
     noteKeywords: string[]
     revertPattern: RegExp
@@ -8,7 +11,8 @@ export interface ParserOptions {
 
 export function createParserOpts(): ParserOptions {
     return {
-        headerPattern: /^(\w*)(?:\((.*)\))?: (.*)$/,
+        headerPattern: /^(\w*)(?:\((.*)\))?!?: (.*)$/,
+        breakingHeaderPattern: BREAKING_HEADER_PATTERN,
         headerCorrespondence: [
             'type',
             'scope',
