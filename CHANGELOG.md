@@ -1,5 +1,12 @@
 # conventional-changelog-cmyr-config
 
+## [3.1.3](https://github.com/CaoMeiYouRen/conventional-changelog-cmyr-config/compare/v3.1.2...v3.1.3) (2026-12-20)
+
+
+### 🐛 Bug 修复
+
+* **parser:** 支持 ! 破坏性提交并生成 BREAKING CHANGES ([680ba70](https://github.com/CaoMeiYouRen/conventional-changelog-cmyr-config/commit/680ba70))
+
 ## [3.1.2](https://github.com/CaoMeiYouRen/conventional-changelog-cmyr-config/compare/v3.1.1...v3.1.2) (2026-11-13)
 
 
