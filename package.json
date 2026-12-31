@@ -77,7 +77,7 @@
     "conventional-changelog-cli": "^5.0.0",
     "conventional-changelog-writer-8": "npm:conventional-changelog-writer@^8.4.0",
     "conventional-changelog-writer-9": "npm:conventional-changelog-writer@^9.3.0",
-    "conventional-commits-parser": "^6.4.0",
+    "conventional-commits-parser": "^7.1.6",
     "cross-env": "^10.1.0",
     "cz-conventional-changelog-cmyr": "2.0.1",
     "eslint": "^10.17.0",
